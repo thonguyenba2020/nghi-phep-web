@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nghỉ phép – Golden Gate</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+</style>
+</head>
+<body>
+<!-- Trang bọc: chỉ nhúng ứng dụng nghỉ phép (Google Apps Script) để bỏ dải chữ Google ở đầu trang.
+     Không chứa dữ liệu; mọi tham số trên link (vd link duyệt trong thư) được chuyển nguyên vào ứng dụng. -->
+<iframe id="app" title="Nghỉ phép – Golden Gate" allow="clipboard-write"></iframe>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec';
+  document.getElementById('app').src = APP + (location.search || '');
+</script>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec">Mở ứng dụng nghỉ phép</a></p></noscript>
+</body>
+</html>
