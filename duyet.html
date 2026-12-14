@@ -7,36 +7,108 @@
   <title>Nghỉ phép – Golden Gate</title>
   <base target="_top">
   <meta charset="utf-8">
-  <style>
-  :root { --nen:#f6f7f9; --the:#fff; --chu:#1d2430; --phu:#5b6575; --vien:#dde1e7; --chinh:#0f6b4f; --canh:#a15c00; --loi:#b3261e; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--nen); color:var(--chu); font-size:16px; }
-  main { max-width: 720px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 1.35rem; margin: 8px 0 16px; }
-  h2 { font-size: 1.05rem; margin: 0 0 12px; }
-  .the { background:var(--the); border:1px solid var(--vien); border-radius:10px; padding:16px; margin-bottom:16px; }
-  .luoi { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:12px; }
-  .so { font-size:1.6rem; font-weight:600; }
-  .nhan { color:var(--phu); font-size:.85rem; }
-  label { display:block; font-size:.9rem; color:var(--phu); margin:12px 0 4px; }
-  input, select, textarea { width:100%; padding:10px; border:1px solid var(--vien); border-radius:8px; font:inherit; background:#fff; }
-  .hang { display:flex; gap:8px; } .hang > * { flex:1; }
-  button { padding:12px 16px; border:0; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; background:var(--chinh); color:#fff; }
-  button.phu { background:#e9ecef; color:var(--chu); }
-  button.do { background:var(--loi); }
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Giao diện chung (làm lại 14/12/2026): xanh navy + nhấn vàng tiết chế, thẻ nổi nhẹ, ô số dư nổi bật, nhãn trạng thái màu. */
+  :root {
+    --nen:#f4f6f9; --the:#fff; --chu:#111c2e; --phu:#56627a; --vien:#e1e6ee; --vien-dam:#c9d1dd;
+    --chinh:#1b3a6b; --chinh-dam:#10264a; --chinh-nhat:#eaf0f8; --vang:#b8902a; --vang-nhat:#fbf5e6;
+    --canh:#8a5300; --loi:#b3261e; --tot:#1d6b45; --bong:0 1px 2px rgba(17,28,46,.05), 0 6px 20px rgba(17,28,46,.06);
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:"Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--nen); color:var(--chu); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a { color:var(--chinh); font-weight:600; text-decoration:none; } a:hover { text-decoration:underline; }
+
+  /* Thanh đầu trang */
+  .dau { position:sticky; top:0; z-index:20; background:linear-gradient(90deg, var(--chinh-dam), var(--chinh)); color:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  .dau-trong { max-width:760px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px; }
+  .dau { border-bottom:3px solid var(--vang); }
+  .dau-vach { width:4px; height:32px; border-radius:2px; background:var(--vang); flex:none; }
+  .dau-chu b { display:block; font-size:1.05rem; font-weight:700; letter-spacing:.4px; }
+  .dau-chu small { display:block; font-size:.78rem; opacity:.85; }
+  #lopChonTen, #lopMaQT { padding-top:58px; background:var(--nen) !important; }
+
+  main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.45rem; font-weight:700; margin:4px 0 16px; letter-spacing:-.2px; }
+  h2 { font-size:1.05rem; font-weight:700; margin:0 0 14px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:4px; height:18px; border-radius:2px; background:var(--chinh); }
+  .the { background:var(--the); border:1px solid var(--vien); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow:var(--bong); }
+  .nhan { color:var(--phu); font-size:.86rem; }
+
+  /* Ô số dư */
+  .luoi { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:10px; }
+  .luoi > div { background:#f7f9f8; border:1px solid var(--vien); border-radius:12px; padding:12px 14px; }
+  .luoi > div:first-child { background:var(--chinh-nhat); border-color:#c3d2e8; }
+  .luoi > div:first-child .so { color:var(--chinh); }
+  .so { font-size:1.75rem; font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; }
+
+  /* Ô nhập */
+  label { display:block; font-size:.86rem; font-weight:600; color:#3d4843; margin:14px 0 6px; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--vien-dam); border-radius:10px; font:inherit;
+    background:#fff; color:var(--chu); transition:border-color .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--chinh); box-shadow:0 0 0 3px rgba(27,58,107,.18); }
+  .hang { display:flex; gap:10px; flex-wrap:wrap; } .hang > * { flex:1; min-width:140px; }
+
+  /* Nút */
+  button { padding:12px 18px; border:0; border-radius:10px; font:inherit; font-weight:600; cursor:pointer; background:var(--chinh);
+    color:#fff; transition:background .15s, transform .05s, box-shadow .15s; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  button:hover { background:var(--chinh-dam); }
+  button:active { transform:translateY(1px); }
+  button.phu { background:#fff; color:var(--chu); border:1px solid var(--vien-dam); box-shadow:none; }
+  button.phu:hover { background:#f2f5f3; border-color:var(--chinh); }
+  button.do { background:var(--loi); } button.do:hover { background:#8f1e18; }
+  button.nho { padding:8px 12px; font-size:.9rem; }
   button:disabled { opacity:.5; cursor:default; }
-  .tb { padding:10px 12px; border-radius:8px; margin-top:12px; }
-  .tb.loi { background:#fdecea; color:var(--loi); }
-  .tb.canh { background:#fff4e5; color:var(--canh); }
-  .tb.ok { background:#e7f5ef; color:var(--chinh); }
-  table { width:100%; border-collapse:collapse; font-size:.9rem; }
-  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--vien); vertical-align:top; }
-  .an { display:none; }
-  .the-chip { display:inline-block; padding:2px 8px; border-radius:999px; background:#eef0f3; font-size:.8rem; }
+
+  /* Danh sách chọn tên */
+  #ctDs { border:1px solid var(--vien); border-radius:12px; padding:6px; background:#fafbfa; }
+  #ctDs button.phu { display:block; width:100%; text-align:left; margin:4px 0 !important; padding:11px 14px; border-radius:10px;
+    border:1px solid transparent; background:#fff; box-shadow:0 1px 1px rgba(0,0,0,.04); font-weight:600; }
+  #ctDs button.phu:hover { border-color:var(--chinh); background:var(--chinh-nhat); }
+  #ctTim { font-size:1.05rem; padding:14px 14px; }
+  #ctDs button .phu-ten { display:block; font-weight:400; font-size:.84rem; color:var(--phu); }
+
+  /* Thông báo */
+  .tb { padding:11px 14px; border-radius:10px; margin-top:12px; border-left:4px solid transparent; font-size:.95rem; }
+  .tb.loi { background:#fdeeec; color:var(--loi); border-left-color:var(--loi); }
+  .tb.canh { background:#fff5e6; color:var(--canh); border-left-color:#e0a030; }
+  .tb.ok { background:#e8f4ee; color:var(--tot); border-left-color:var(--tot); }
+
+  /* Nhãn trạng thái đơn */
+  .trang-thai { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap;
+    background:#eef1f5; color:#3d4a5f; }
+  .tt-cho-duyet, .tt-cho-huy { background:#fff3d6; color:#7a4a00; }
+  .tt-da-duyet { background:#dff2e7; color:#17603d; }
+  .tt-tu-choi { background:#fde3e1; color:#a1241c; }
+  .tt-huy, .tt-het-han { background:#eceff3; color:#4d586b; }
+
+  /* Tiêu điểm bàn phím rõ ràng */
+  button:focus-visible, a:focus-visible { outline:3px solid var(--vang); outline-offset:2px; }
+
+  /* Trang duyệt: hai nút lớn */
+  #nutDuyet, #nutTuChoi { padding:16px 20px; font-size:1.05rem; }
+  #chiTiet td:first-child { color:var(--phu); width:34%; font-size:.86rem; }
+
+  /* Bảng */
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:.9rem; }
+  th { position:sticky; top:0; z-index:1; text-align:left; padding:10px 8px; font-size:.78rem; text-transform:uppercase; letter-spacing:.4px; color:var(--phu);
+    background:#f6f8f7; border-bottom:1px solid var(--vien); white-space:nowrap; }
+  th:first-child { border-top-left-radius:8px; } th:last-child { border-top-right-radius:8px; }
+  td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--vien); vertical-align:top; }
+  tr:hover td { background:#fafcfb; }
+
+  .an { display:none !important; }
+  .the-chip { display:inline-block; padding:2px 10px; border-radius:999px; background:#eef2f0; font-size:.8rem; font-weight:600; }
+  @media (max-width:520px) { main { padding:14px 12px 32px; } .the { padding:16px; border-radius:12px; } .so { font-size:1.5rem; } }
 </style>
 
 </head>
 <body>
+<header class="dau"><div class="dau-trong"><span class="dau-vach"></span><div class="dau-chu"><b>Golden Gate</b><small>Nghỉ phép · Duyệt đơn</small></div></div></header>
 <script>window.API_URL = "https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec";</script>
 <script>
   // Gọi máy chủ qua api(): gửi kèm mã nhân viên đã chọn (trang nhân viên) và mã phiên quản trị (trang HCNS).
