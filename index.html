@@ -5,19 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Nghỉ phép – Golden Gate</title>
-<style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
-  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
-</style>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#1f2937}a{color:#0f766e}</style>
 </head>
 <body>
-<!-- Trang bọc: chỉ nhúng ứng dụng nghỉ phép (Google Apps Script) để bỏ dải chữ Google ở đầu trang.
-     Không chứa dữ liệu; mọi tham số trên link (vd link duyệt trong thư) được chuyển nguyên vào ứng dụng. -->
-<iframe id="app" title="Nghỉ phép – Golden Gate" allow="clipboard-write"></iframe>
+<!-- Phương án A: chuyển thẳng sang ứng dụng (Google Apps Script), giữ nguyên mọi tham số trên link (vd ?trang=hcns, link duyệt). -->
+<p>Đang mở ứng dụng nghỉ phép… Nếu trang không tự chuyển, <a id="tay" href="https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec">bấm vào đây</a>.</p>
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec';
-  document.getElementById('app').src = APP + (location.search || '');
+  var dich = APP + (location.search || '');
+  document.getElementById('tay').href = dich;
+  location.replace(dich);
 </script>
-<noscript><p><a href="https://script.google.com/macros/s/AKfycbwCIQJ_G8RRuIBH9Vyxddsng6CssZzpJyZOS2E2e3oKahIRMysbc_QLt3-U9vVUMJ-bDw/exec">Mở ứng dụng nghỉ phép</a></p></noscript>
 </body>
 </html>
