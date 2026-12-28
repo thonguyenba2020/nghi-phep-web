@@ -137,9 +137,11 @@
     DS_API.forEach(function (ten) {
       w[ten] = function () {
         var args = Array.prototype.slice.call(arguments);
-        goiMayChu(ten, args, docNho(KHOA_NV), docNho(KHOA_QT), function (kq) {
-          if (kq && kq.canChonTen && window.KHI_CAN_CHON_TEN) { ghiNho(KHOA_NV, ''); return window.KHI_CAN_CHON_TEN(kq.loi); }
-          if (kq && kq.canMaQuanTri && window.KHI_CAN_MA_QT) { ghiNho(KHOA_QT, ''); return window.KHI_CAN_MA_QT(); }
+        var nv = docNho(KHOA_NV), qt = docNho(KHOA_QT);
+        goiMayChu(ten, args, nv, qt, function (kq) {
+          // Trả lời về muộn của phiên đã thoát: không được xóa phiên mới hay mã đang gõ dở
+          if (kq && kq.canChonTen && docNho(KHOA_NV) === nv && window.KHI_CAN_CHON_TEN) { ghiNho(KHOA_NV, ''); return window.KHI_CAN_CHON_TEN(kq.loi); }
+          if (kq && kq.canMaQuanTri && docNho(KHOA_QT) === qt && window.KHI_CAN_MA_QT) { ghiNho(KHOA_QT, ''); return window.KHI_CAN_MA_QT(); }
           thanhCong(kq);
         }, function (e) {
           // Lỗi mạng / máy chủ chạy quá lâu: không hiện câu kỹ thuật tiếng Anh mà nói rõ việc cần làm

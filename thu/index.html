@@ -102,6 +102,7 @@
     #chuong { position:relative; width:44px; padding:0; border-color:transparent; background:none; color:var(--chinh); display:grid; place-items:center; flex:none; }
     #chuong:hover { background:var(--nhat); } #chuong .so-moi { position:absolute; top:1px; right:-1px; }
     .dau-phai { display:flex; align-items:center; gap:8px; } .muc .so-moi { margin-left:6px; }
+    #nutThoat { min-height:44px; padding:0 0 0 24px; margin:-6px 0 -10px; font-size:14px; }
     .tin-moi { background:var(--nhat); border-radius:10px; padding:10px 12px; }
   </style>
 </head>
@@ -150,9 +151,11 @@
     DS_API.forEach(function (ten) {
       w[ten] = function () {
         var args = Array.prototype.slice.call(arguments);
-        goiMayChu(ten, args, docNho(KHOA_NV), docNho(KHOA_QT), function (kq) {
-          if (kq && kq.canChonTen && window.KHI_CAN_CHON_TEN) { ghiNho(KHOA_NV, ''); return window.KHI_CAN_CHON_TEN(kq.loi); }
-          if (kq && kq.canMaQuanTri && window.KHI_CAN_MA_QT) { ghiNho(KHOA_QT, ''); return window.KHI_CAN_MA_QT(); }
+        var nv = docNho(KHOA_NV), qt = docNho(KHOA_QT);
+        goiMayChu(ten, args, nv, qt, function (kq) {
+          // Trả lời về muộn của phiên đã thoát: không được xóa phiên mới hay mã đang gõ dở
+          if (kq && kq.canChonTen && docNho(KHOA_NV) === nv && window.KHI_CAN_CHON_TEN) { ghiNho(KHOA_NV, ''); return window.KHI_CAN_CHON_TEN(kq.loi); }
+          if (kq && kq.canMaQuanTri && docNho(KHOA_QT) === qt && window.KHI_CAN_MA_QT) { ghiNho(KHOA_QT, ''); return window.KHI_CAN_MA_QT(); }
           thanhCong(kq);
         }, function (e) {
           // Lỗi mạng / máy chủ chạy quá lâu: không hiện câu kỹ thuật tiếng Anh mà nói rõ việc cần làm
@@ -654,7 +657,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
 <div class="khung">
   <header class="dau"><svg class="logo" role="img" aria-label="Golden Gate" viewBox="0 0 454.6 131.8" xmlns="http://www.w3.org/2000/svg"><g> <path fill="#0058a0" d="M105.3,61V38.7c-8.7-0.8-19.1,0.4-29.7,3.8c-0.7,0.2-1.5,0.5-2.2,0.7C49.7,51.8,34,68.7,38.4,81 c4.4,12.3,27.1,15.3,50.9,6.9c5.9-2.2,11.3-4.9,16.1-7.9V66c-13.1,8.1-26.4,12.9-37,14.1c3.4-3.4,6.8-6.8,10.2-10.2 C86.1,69.5,95.4,66.8,105.3,61z M18.9,91.7v13.6c0,2.4,2,4.4,4.4,4.4H101c2.4,0,4.4-2,4.4-4.4V90.6c-8.7,4.6-19.1,8.1-30.6,9.9 C51.9,104.2,30.9,100.4,18.9,91.7z M101.9,17.9H22.3c-4.9,0-8.8,4-8.8,8.8v79.5c0,4.9,3.9,8.8,8.8,8.8h79.5c4.9,0,8.8-4,8.8-8.8 V26.7C110.7,21.8,106.8,17.9,101.9,17.9z M108,106.2c0,3.4-2.8,6.2-6.2,6.2H22.3c-3.4,0-6.2-2.8-6.2-6.2V26.7 c0-3.4,2.8-6.2,6.2-6.2h79.5c3.4,0,6.2,2.8,6.2,6.2V106.2z M101,23.2H23.3c-2.4,0-4.4,2-4.4,4.4v25.5c9.9-9.3,26-16.9,45-19.9 c13.8-2.2,26.9-1.7,37.8,1c-10.1-1.5-22.9-0.1-36,4.6c-25.8,9.4-42.7,28-37.8,41.8C31,89,41.8,93.6,55.6,93.7 C44,93.1,35.2,88.8,32.5,81.5c-4.7-12.9,11.2-30.4,35.4-39.2c13.9-5,27.5-6.1,37.5-3.6V27.6C105.4,25.2,103.4,23.2,101,23.2z"/> <path fill="#0058a0" d="M244.2,50.8h-11.2v31.2h11.2c5.1,0,9.2-1.4,12.1-4.3c2.9-2.8,4.3-6.6,4.3-11.3c0-4.7-1.4-8.5-4.3-11.3 C253.4,52.3,249.4,50.8,244.2,50.8z M254.4,70.9c-0.4,1.3-1.1,2.4-2,3.3c-0.9,0.9-2.1,1.6-3.5,2.1c-1.4,0.5-3.1,0.7-5,0.7h-5.2 V55.9h5.2c2,0,3.7,0.2,5.1,0.7c1.4,0.5,2.6,1.2,3.5,2.1c0.9,0.9,1.6,2,2,3.3c0.4,1.3,0.6,2.8,0.6,4.4 C255,68.1,254.8,69.6,254.4,70.9z M158.8,69.1h8.7v5.7c-2,1.8-4.5,2.7-7.5,2.7c-3.2,0-5.8-1-7.9-3.1s-3.1-4.7-3.1-7.9 c0-3.2,1-5.8,3.1-7.9c2.1-2.1,4.8-3.2,7.9-3.2c3.1,0,5.8,1,7.9,3l3.7-3.4c-3.1-3.1-7-4.7-11.6-4.7c-4.7,0-8.6,1.5-11.8,4.6 c-3.2,3.1-4.8,7-4.8,11.6c0,4.6,1.6,8.5,4.8,11.6c3.2,3,7.2,4.6,11.8,4.6c2.6,0,5-0.5,7.2-1.6c2.2-1,4.1-2.5,5.6-4.3V64.1h-14V69.1 z M216.6,50.8H211v31.2h18V77h-12.4V50.8z M192.2,50.3c-8.9,0-16.2,7.3-16.2,16.2c0,8.9,7.3,16.2,16.2,16.2 c8.9,0,16.2-7.3,16.2-16.2C208.4,57.5,201.1,50.3,192.2,50.3z M192.2,77.4c-6,0-10.9-4.9-10.9-10.9c0-6,4.9-10.9,10.9-10.9 c6,0,10.9,4.9,10.9,10.9C203.1,72.5,198.2,77.4,192.2,77.4z M373.6,50.8l-13,31.2h5.9l2.6-6.2h13.9l2.6,6.2h5.9l-13-31.2H373.6z M370.8,71.2l5.2-12.7l5.2,12.7H370.8z M388,55.9h8.5v26.2h5.6V55.9h8.5v-5.1H388V55.9z M420.6,77v-8.6H434v-5.1h-13.4v-7.4h14.3 v-5.1H415v31.2h20.2V77H420.6z M310.9,72.5l-16.5-21.7h-4.9v31.2h5.4V60l16.9,22.1h4.6V50.8h-5.4V72.5z M270.3,68.4h13.4v-5.1 h-13.4v-7.4h14.3v-5.1h-19.9v31.2h20.2V77h-14.6V68.4z M344.3,69.1h8.7v5.7c-2,1.8-4.5,2.7-7.5,2.7c-3.2,0-5.8-1-7.9-3.1 s-3.1-4.7-3.1-7.9c0-3.2,1-5.8,3.1-7.9c2.1-2.1,4.8-3.2,7.9-3.2c3.1,0,5.8,1,7.9,3l3.7-3.4c-3.1-3.1-7-4.7-11.6-4.7 c-4.7,0-8.6,1.5-11.8,4.6c-3.2,3.1-4.8,7-4.8,11.6c0,4.6,1.6,8.5,4.8,11.6c3.2,3,7.2,4.6,11.8,4.6c2.6,0,5-0.5,7.2-1.6 c2.2-1,4.1-2.5,5.6-4.3V64.1h-14V69.1z"/> </g></svg>
-<div class="dau-phai"><div class="dau-chu"><span id="tenDau">Cổng nhân viên</span><small>Đăng ký nghỉ phép</small></div><button type="button" id="chuong" class="an" data-viec="thongBao" aria-label="Thông báo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="so-moi" id="soMoi"></span></button></div></header>
+<div class="dau-phai"><div class="dau-chu"><span id="tenDau">Cổng nhân viên</span><small id="phuDau">Đăng ký nghỉ phép</small><button type="button" id="nutThoat" class="tron an" data-viec="thoat">Thoát</button></div><button type="button" id="chuong" class="an" data-viec="thongBao" aria-label="Thông báo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="so-moi" id="soMoi"></span></button></div></header>
   <main>
     <nav class="muc" id="muc" aria-label="Các mục">
       <button type="button" data-muc="don">Lập đơn</button>
@@ -714,7 +717,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   // ---------- Vào bằng mã riêng ----------
   function veNhapMa() {
-    man(bien('BƯỚC 1 / 3', 'Đăng ký nghỉ phép') + '<div class="the" style="margin-top:13px">' +
+    man(bien('ĐĂNG NHẬP', 'Nhập mã của bạn') + '<div class="the" style="margin-top:13px">' +
       '<label for="maVao">Mã của bạn<input id="maVao" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="••••••"></label>' +
       '<div id="loiMa" class="tb loi an" role="alert"></div><button type="button" class="rong" id="nutVao" data-viec="vao">Vào app</button>' +
       '<small>Mã gồm 5 chữ số và 1 chữ cái do Phòng Nhân sự cấp riêng cho từng người, không cần mật khẩu. Máy này sẽ nhớ cho lần sau. Quên mã thì nhờ Phòng Nhân sự cấp mã mới.</small></div>');
@@ -743,13 +746,14 @@ if (typeof module !== 'undefined' && module.exports) {
   function thoat() {
     chayApi().withSuccessHandler(function () {}).withFailureHandler(function () {}).apiThoat();
     veDau();
+    thongBao($('tbChung'), 'ok', 'Đã thoát. Nhập mã để vào lại hoặc vào bằng tài khoản khác.');
   }
 
   // ---------- Thông báo trên app ----------
   function soMoi() { return d && d.thongBao ? d.thongBao.filter(function (x) { return x.moi; }).length : 0; }
   function veSoMoi() {
     var duyet = d && d.canDuyet ? d.canDuyet.length : 0, tong = soMoi() + duyet;
-    hien($('chuong'), !!d); hien($('mucDuyet'), duyet > 0 || muc === 'duyet');
+    hien($('chuong'), !!d); hien($('nutThoat'), !!d); hien($('phuDau'), !d); hien($('mucDuyet'), duyet > 0 || muc === 'duyet');
     $('soMoi').textContent = tong || ''; $('soDuyet').textContent = duyet || '';
     $('chuong').setAttribute('aria-label', tong ? 'Thông báo, ' + tong + ' mục mới hoặc cần duyệt' : 'Thông báo');
     $('tenDau').textContent = d ? d.nhanVien.hoTen : 'Cổng nhân viên';
@@ -818,14 +822,14 @@ if (typeof module !== 'undefined' && module.exports) {
   function veBuoc1() {
     var sd = d.soDu;
     man(bien('BƯỚC 1 / 3', 'Đăng ký nghỉ phép') + '<div class="the" style="margin-top:13px">' +
-      '<div class="doi"><h2>' + esc(d.nhanVien.hoTen) + '</h2><button type="button" class="tron" data-viec="thoat">Thoát</button></div>' +
+      '<div class="doi"><h2>' + esc(d.nhanVien.hoTen) + '</h2></div>' +
       doi('Bộ phận', d.nhanVien.boPhan || '–') +
       (sd ? doi('Phép năm ' + d.nam + ' còn lại', soVN(sd.conLai) + ' ngày') + (sd.choDuyet ? doi('Đang chờ duyệt', soVN(sd.choDuyet) + ' ngày') : '')
           : '<div class="tb canh">Chưa có ngày vào làm nên chưa tính được phép năm. Báo Phòng Nhân sự nhập giúp; các loại đơn khác vẫn gửi được.</div>') +
       '<div class="tin"><small>Người duyệt trực tiếp</small><br><strong>' + esc((d.nguoiDuyet || []).join(', ') || 'Chưa có, liên hệ Phòng Nhân sự') + '</strong></div>' +
       (d.phoiHop && d.phoiHop.length ? '<div class="tin"><small>Người nhận thông báo khi duyệt</small><br><strong>' + esc(d.phoiHop.join(', ')) + '</strong></div>' : '') +
       '<button type="button" class="rong" data-viec="tiep">Tiếp tục</button>' +
-      '<small>Không phải bạn thì bấm Thoát.' + (d.nhanVien.emailChe ? ' Thư báo gửi tới ' + esc(d.nhanVien.emailChe) + '.' : '') + '</small></div>');
+      '<small>Không phải bạn thì bấm Thoát ở góc trên.' + (d.nhanVien.emailChe ? ' Thư báo gửi tới ' + esc(d.nhanVien.emailChe) + '.' : '') + '</small></div>');
   }
 
   // ---------- Bước 2: thông tin đơn ----------
