@@ -734,8 +734,9 @@ if (typeof module !== 'undefined' && module.exports) {
     chayApi().withSuccessHandler(function (r) {
       if (!r.ok) return loi(r.loi);
       dangVao = false; hien($('tbChung'), false);
-      veDau(); ghiNho(KHOA_NV, r.phien); ve(true); taiTrang();
-    }).withFailureHandler(function (e) { loi(e.message); }).apiDangNhap(o.value, may);
+      veDau(); ghiNho(KHOA_NV, r.phien);
+      if (r.trang) { nhan(r.trang); ve(true); } else { ve(true); taiTrang(); }
+    }).withFailureHandler(function (e) { loi(e.message); }).apiDangNhap(o.value, may, true);
   }
   /** Về trạng thái chưa vào, xóa dữ liệu của người trước trên máy này. */
   function veDau() {
